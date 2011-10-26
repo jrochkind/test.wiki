@@ -19,3 +19,7 @@ Problem is there's no way easy way to get this into the index, there's no way to
 If we were able to do this, then we're half way to getting our case-insensitive/normalized facet.prefixto work too. 
 
 When a user enters a filter `Lopez, Jose` or `López, José`, or `lopez, jose`, we need all of them to end up doing a `facet.prefix=lopez, jose`.  To make that happen, we need some way to do a `facet.prefix` where it actually puts the prefix query value through analysis before applying it to the index.  And if we could do that too, we're pretty golden. 
+
+
+
+It occurs to me that we _could_ do all this client-side instead, at both index time and query time. It would be a lot more convenient to do it inside Solr, to take advantage of Solr analysis, and because our indexing and querying are in different software/languages, and if we applied the normalization client side we'd need to make sure both matched perfectly. 
