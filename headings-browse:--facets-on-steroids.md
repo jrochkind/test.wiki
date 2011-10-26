@@ -16,4 +16,6 @@ Now, when we display facet values with facet.sort, it will _sort_ at 'lopez, jos
 
 Problem is there's no way easy way to get this into the index, there's no way to write an analyzer that says "apply this analysis to the term, but then stick the original term on the end after a seperator."
 
-If we were able to do this, then we're half way to getting our case-insensitive/normalized facet.filter to work too. When a user enters a filter "Lopez, Jose" or "López, José", or "lopez, jose", we need all of them to end up doing a "facet.prefix=lopez, jose".  To make that happen, we need some way to do a "facet.prefix" where it actually puts the prefix query value through analysis before applying it to the index.  And if we could do that too, we're pretty golden. 
+If we were able to do this, then we're half way to getting our case-insensitive/normalized facet.prefixto work too. 
+
+When a user enters a filter `Lopez, Jose` or `López, José`, or `lopez, jose`, we need all of them to end up doing a `facet.prefix=lopez, jose`.  To make that happen, we need some way to do a `facet.prefix` where it actually puts the prefix query value through analysis before applying it to the index.  And if we could do that too, we're pretty golden. 
