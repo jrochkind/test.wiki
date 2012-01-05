@@ -115,6 +115,16 @@ jQuery(function($) {
 Replace me.
 </div>
 
+
+<h2>More Stuff</h2>
+<div class="stuff">
+</div>
+
+<div class="only_if_content" style="display:none">
+This will be shown only if it actually contains content. 
+</div>
+
+
 </body>
 
 </html>
