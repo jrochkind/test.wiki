@@ -1,5 +1,9 @@
 Welcome to the test wiki!
 
+# Complete Example
+
+For clarity, this example has some javascript source inline in a <script> tag, the code that specifies how content is to be loaded. That javascript code could of course instead be in an external js file referenced by a script src.
+
 ```html
 <html>
 
