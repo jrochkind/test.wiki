@@ -106,6 +106,7 @@ jQuery(function($) {
 
 </head>
 
+<body>
 
 <a class="openurl_link" href="http://$UMLAUT_BASE/resolve?sid=google&auinit=N&aulast=Chomsky&title=Aspects+of+the+Theory+of+Syntax&genre=book&isbn=0262530074&date=1965">Find It @ JH</a>
 
