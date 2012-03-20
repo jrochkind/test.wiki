@@ -66,6 +66,9 @@ deploying with passenger that means by default they'll end up running as that us
 
     set :user, "umlaut_jh"
 
+Since the whole point here is to make this a limited-priv account, no way it's got sudo permissions, tell cap not to try sudo'ing from this account:
+
+    set :use_sudo, false
 
 # Okay, you're all configured:
 
