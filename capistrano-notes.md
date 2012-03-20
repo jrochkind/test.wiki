@@ -41,3 +41,35 @@ I only have one server. In `./config.rb`, replace all the  "role" lines with a s
 Note, I do have my db running on a different server. You might think you need a role :db pointing to that server. However, with built-in capistrano tasks, there's only one thing (as far as I can tell) with role :db -- a server with role :db, if and only if it also has `:primary => true` is used to run your migrations. If you're like me, you don't actually want cap to try to run the migrations on the db server -- the db server does not allow ssh logins and does not have a rails stack, it's a db server!  The migrations should be run on one of the app servers, in my case the only app server. 
 
 This :db thing is confusing. Perhaps advanced cap usage actually wants to do something with your actual db servers, but typical cap only uses the :primary => true one for migrations, which you probably don't actually want to run on an actual db server. 
+
+## git
+
+change the repository to
+
+    set :scm, :git
+
+and
+
+    set :repository, "giturl"
+
+
+
+## where to deploy to on your server?
+
+You need to add a `deploy_to` line to deploy.rb. Otherwise it defaults to a weird `/u/apps/application_name` you probably don't want. You can use the 'application' variable set at the top of the file in the string if you want. 
+   
+    set :application, "umlaut_jh"
+    set :deploy_to "/opt/#{application"
+
+You can also tell cap what user to login as on the remote server. The files will end up owned by this user, and if
+deploying with passenger that means by default they'll end up running as that user. It seems like making a user with the same name as your app is a common thing to do?
+
+    set :user, "umlaut_jh"
+
+
+# Okay, you're all configured:
+
+one time only, run
+
+    cap deploy:setup
+
