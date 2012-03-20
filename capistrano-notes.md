@@ -22,14 +22,14 @@ In ./Capfile, add:
 At the bottom of the default deploy.rb, there are some lines to uncomment for passenger, that simply have
 cap `touch ./tmp/restart.txt` on deploy to trigger a passenger reload. 
 
-# If you are using Passenger mod_rails uncomment this:
-# namespace :deploy do
-#   task :start do ; end
-#   task :stop do ; end
-#   task :restart, :roles => :app, :except => { :no_release => true } do
-#     run "#{try_sudo} touch #{File.join(current_path,'tmp','restart.txt')}"
-#   end
-# end
+    # If you are using Passenger mod_rails uncomment this:
+    # namespace :deploy do
+    #   task :start do ; end
+    #   task :stop do ; end
+    #   task :restart, :roles => :app, :except => { :no_release => true } do
+    #     run "#{try_sudo} touch #{File.join(current_path,'tmp','restart.txt')}"
+    #   end
+    # end
 
 
 ## your server
