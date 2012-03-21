@@ -56,7 +56,7 @@ And Cap will run the equivalent of a "bundle --deployment" on the production ser
 ## for passenger
 
 At the bottom of the default deploy.rb, there are some lines to uncomment for passenger, that simply have
-cap `touch ./tmp/restart.txt` on deploy to trigger a passenger reload. 
+cap `touch ./tmp/restart.txt` on deploy to trigger a passenger reload. Uncomment em!
 
     # If you are using Passenger mod_rails uncomment this:
     # namespace :deploy do
