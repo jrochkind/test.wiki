@@ -61,7 +61,7 @@ Why is this in ./Capfile instead of ./config/deploy.rb? Got me, anyone else know
 
 An appropriate Cap recipe is built into bundler and already available to you in Cap. In your `./config/deploy.rb`, add:
 
-   require "bundler/capistrano" 
+    require "bundler/capistrano" 
 
 And Cap will run something like a "bundle --deployment" on the production server every time you deploy. I put it in the Capfile just because that's where the "deploy/assets" for assets was, don't know why both couldn't/shouldn't be in the deploy.rb instead. 
 
