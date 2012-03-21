@@ -82,6 +82,18 @@ You want to take the contents of the the rsa_id.pub and add them to the end of a
 
 ssh-copy-id -i ~/.ssh/id_rsa.pub remote_username@remote_host
 
+## cleanup old releases
+
+Every time you cap deploy, you get a new copy of your app in $DIR/releases/$TIMESTAMP
+
+You don't want to keep those around forever. You can run "cap deploy:cleanup" to delete all but the most recent X releases. (looks like at the time I'm writing this default is 5, although some suggest it used to be 3). But why would you want to run that by hand, if you're using capistrano? Have your deploy task automatically clean up old releases after a deploy
+
+Add to your deploy.rb:
+
+    set :keep_releases, 5
+    after "deploy:update", "deploy:cleanup" 
+
+
 # Okay, you're all configured:
 
 one time only, run
