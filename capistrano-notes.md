@@ -107,3 +107,11 @@ then
 ## note for passenger
 
 /opt/umlaut_jh/current
+
+
+# Random cap notes
+
+run `cap -T` to see list of all avail tasks. 
+run `cap -e task` to see some help for a specific task. 
+
+`cap deploy:rollback` can undo a deploy, and re-deploy the previous version. Run it again to go back another version. If you run out of versions, it will tell you and refuse to do it. 
