@@ -10,7 +10,10 @@ But first bundler, and then especially the Rails asset pipeline, finally pushed 
 
 ## why another getting started guide?
 
-So I figured out how to do Capistrano. I still found the existing documentation and getting started guides not as good as they could be, for me personally at least. I think this is caused by a combination of two things: Cap being so flexible that most guides stay too high level and flexible, when many people just wanna know if it's gonna precompile their Rails assets or not; and Cap changing from 1.x to 2.x and changing to keep up with Rails, and when you google, a newbie finds it hard to tell if they're finding something up to date or not. 
+So I figured out how to do Capistrano. I still found the existing documentation and getting started guides not as good as they could be, for me personally at least. I think this is caused by a combination of two things: 
+
+* Cap is super flexible in terms of what you're pushing out, and how -- that most guides stay too high level and flexible, when many people just wanna know if it's gonna precompile their Rails assets or not etc; 
+* and Cap changing from 1.x to 2.x and changing to keep up with Rails, and when you google, a newbie finds it hard to tell if they're finding something up to date or not. 
 
 So here's my attempt to turn what I just learned into a guide for others. *I just figured this stuff out, if you know something better, please share in comments!*
 
@@ -97,7 +100,7 @@ Add to your deploy.rb:
 
 Why doesn't cap do this by default? I dunno, some things on the web say it does, but it doesn't, at least for me and my version of Cap. 
 
-## your server
+## single server
 
 I only have one server. In `./config.rb`, replace all the  "role" lines with a single:
 
@@ -105,7 +108,7 @@ I only have one server. In `./config.rb`, replace all the  "role" lines with a s
 
 Note, I do have my db running on a different server. You might think you need a role :db pointing to that server. However, with built-in capistrano tasks, there's only one thing (as far as I can tell) with role :db -- a server with role :db, if and only if it also has `:primary => true` is used to run your migrations. If you're like me, you don't actually want cap to try to run the migrations on the db server -- the db server does not allow ssh logins and does not have a rails stack, it's a db server!  The migrations should be run on one of the app servers, in my case the only app server. 
 
-This :db thing is confusing. Perhaps advanced cap usage actually wants to do something with your actual db servers, but typical cap only uses the :primary => true one for migrations, which you probably don't actually want to run on an actual db server. 
+This :db thing is confusing. Perhaps advanced cap usage actually wants to do something with your actual db servers, but typical cap only (at least with Rails) uses the `:db, :primary => true` one for running migrations, which you probably don't actually want to run on an actual db server. 
 
 ## git
 
