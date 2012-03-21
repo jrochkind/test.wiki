@@ -19,7 +19,7 @@ So here's my attempt to turn what I just learned into a guide for others. *I jus
 
 ## guide to what
 
-**My** situation is: **Rails**, **bundler**, **asset pipeline**, **apache**, **passenger**, **single host deployment** (on a standard self-managed linux box, no heroku or what have you), **git**. I'm going to lead you through that, although it may be useful to you if some things differ, and I'll try to point out other paths where appropriate. 
+**My** situation is: **Rails**, **bundler**, **asset pipeline**, **apache**, **passenger**, **single host deployment** (on a standard self-managed linux box, no heroku or what have you), **git**. I'm going to lead you through that, although it may be useful to you if some things differ, and I'll try to point out other paths where appropriate. I'll also try to explain what's going on and tell you where to go for more info, not just give you boilerplate copy-and-paste, where it makes sense. 
 
 This is written in March 2012, using **capistrano 2.11.12**. If it's really far in the future, maybe or maybe not this is still good. 
 
