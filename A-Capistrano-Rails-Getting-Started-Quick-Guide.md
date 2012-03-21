@@ -99,6 +99,8 @@ That's just taking the `deploy:migrate` task that was already built in, but tell
 
 Where do you figure out what hookpoints to hook in 'after' or 'before'? [This graphic](https://github.com/mpasternacki/capistrano-documentation-support-files/raw/master/default-execution-path/Capistrano%20Execution%20Path.jpg) helps.  But I just looked at the [source for Cap's built in `deploy/assets` task](https://github.com/capistrano/capistrano/blob/master/lib/capistrano/recipes/deploy/assets.rb), and saw it hooked in `after "deploy:update_code"`, and figured the point to precompile assets was the right point to db migrate too. 
 
+What do the cap migration tasks actually do *exactly*? They're defined, as of this writing anyway, [in the recipes/deploy.rb source file](https://github.com/capistrano/capistrano/blob/master/lib/capistrano/recipes/deploy.rb).
+
 ## cleanup old releases
 
 Every time you `cap deploy`, you get a new copy of your app on your deploy app server(s) in $DEPLOY_DIR/releases/$TIMESTAMP
