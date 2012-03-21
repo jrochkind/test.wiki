@@ -6,7 +6,9 @@ For reasons I can't tell, people seem not to add capistrano to their Gemfiles.
 
     capify .
 
-Will add some default capistrano configuration files, notably ./config/deploy.rb
+Will add some default capistrano configuration files, ./Capfile and ./config/deploy.rb
+
+(Note, there's actually no reason you'd need to keep the Capfile and deploy.rb with the complete source of your project. It could be somewhere else entirely -- when you deploy, you'll need the Capfile and deploy.rb, but you don't actually normally need the source of your whole project, cap's gonna fetch it from the source control anyway! But most people seem to keep their cap deploy configuration in their main project source)
 
 ## for rails asset precompile
 
