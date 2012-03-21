@@ -88,7 +88,7 @@ Also note that this provides a basic example of how you can define your own task
 
 ## database migrations
 
-Sometimes a new release has some database migrations that need to be run on production. (Disclaimer: Some people say never to run migrations on production, but I think I'm not alone in doing so)
+Sometimes a new release has some database migrations that need to be run on the production db. (Disclaimer: Some people say never to run migrations on production, but I think I'm not alone in doing so -- it's got some downsides, likely momentary app downtime, but there's no easy better way to do it, without architecting a lot of I don't know what)
 
 Cap's got built in tasks for Rails migrations: You can run `cap deploy:migrate` to _only_ run migrations on your server (the one marked with role :db and `:primary => true`) without a new deploy push too, or you can `cap deploy:migrations` to deploy+migrations. But this requires you to think about "do I need to run migrations this release?"
 
