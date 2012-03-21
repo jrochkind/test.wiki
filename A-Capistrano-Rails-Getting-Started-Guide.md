@@ -188,11 +188,11 @@ ssh-copy-id -i ~/.ssh/id_rsa.pub remote_username@remote_host
 
 # Okay, you're all configured, time to deploy
 
-one time only, run
+if you've never deployed to the server(s) before, on the command line:
 
     cap deploy:setup
 
-then
+Then, for the first and subsequent times you want to push a new deploy release:
 
     cap deploy
 
