@@ -101,7 +101,7 @@ Where do you figure out what hookpoints to hook in 'after' or 'before'? [This gr
 
 ## cleanup old releases
 
-Every time you cap deploy, you get a new copy of your app in $DIR/releases/$TIMESTAMP
+Every time you `cap deploy`, you get a new copy of your app on your deploy app server(s) in $DEPLOY_DIR/releases/$TIMESTAMP
 
 You don't want to keep those around forever. You can run "cap deploy:cleanup" to delete all but the most recent X releases. (looks like at the time I'm writing this default is 5, although some suggest it used to be 3). But why would you want to run that by hand, if you're using capistrano? Have your deploy task automatically clean up old releases after a deploy
 
