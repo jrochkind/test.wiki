@@ -31,6 +31,18 @@ cap `touch ./tmp/restart.txt` on deploy to trigger a passenger reload.
     #   end
     # end
 
+## database migrations
+
+Sometimes a new release has some database migrations that need to be run on production. (Disclaimer: Some people say never to run migrations on production, but I think I'm not alone in doing so)
+
+You can run `cap deploy:migrate` to _only_ run migrations on your server (the one marked with role :db and `:primary => true`), or you can `cap deploy:migrations` to deploy+migrations. But this requires you to think about "do I need to run migrations this release?"
+
+If you run migrations when they aren't neccesary, then simply nothing will happen. So why not just run them on every deploy? That's what I'm doing.  Add to your deploy.rb:
+
+    after 'deploy:update_code', 'deploy:migrate'
+    
+
+ 
 
 ## your server
 
