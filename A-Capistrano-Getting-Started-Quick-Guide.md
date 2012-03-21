@@ -10,6 +10,8 @@ So I figured out how to do Capistrano. I still found the existing documentation 
 
 So here's my attempt to turn what I just learned into a guide for others. 
 
+## guide to what
+
 **My** situation is: **Rails**, **bundler**, **asset pipeline**, **apache**, **passenger**, **single host deployment**. I'm going to lead you through that, although it may be useful to you if some things differ, and I'll try to point out other paths where appropriate. 
 
 This is written in March 2012, using **capistrano 2.11.12**. If it's really far in the future, maybe or maybe not this is still good. 
