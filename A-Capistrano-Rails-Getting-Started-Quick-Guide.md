@@ -74,6 +74,8 @@ cap `touch ./tmp/restart.txt` on deploy to trigger a passenger reload. Uncomment
     #   end
     # end
 
+Please note that this provides a basic example of how you can define your own tasks, if you need to. You might not need to for a basic Rails setup, there's enough built-in. 
+
 ## database migrations
 
 Sometimes a new release has some database migrations that need to be run on production. (Disclaimer: Some people say never to run migrations on production, but I think I'm not alone in doing so)
