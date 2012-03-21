@@ -202,9 +202,9 @@ Note, why have to think about if you need to `deploy:setup` or you've already do
 
 # Some other useful tasks built into cap
 
-run `cap -T` to see list of all avail tasks. 
+`cap -T` on the command line to see list of all available cap tasks. 
 
-run `cap -e taskname` to see some help/description for a specific task. 
+`cap -e taskname` to see some help/description for a specific task. 
 
 `cap deploy:rollback` can undo a deploy, and re-deploy the next-to-latest deployed release. Run it again to go back yet one more version. If you run out of versions, it will tell you and refuse to do it. Useful when you deploy and immediately realize it was a mistake. (**Note**: I don't think rollback will take care of going _down_ migrations, if the latest release had migrations. So if you auto-migrate on every deploy, beware). 
 
