@@ -187,3 +187,7 @@ run `cap -e taskname` to see some help/description for a specific task.
 `cap deploy:rollback` can undo a deploy, and re-deploy the next-to-latest deployed release. Run it again to go back yet one more version. If you run out of versions, it will tell you and refuse to do it. Useful when you deploy and immediately realize it was a mistake. (**Note**: I don't think rollback will take care of going _down_ migrations, if the latest release had migrations. So if you auto-migrate on every deploy, beware). 
 
 You can use `cap deploy:web:disable` to temporarily replace your app with a static maintenance message, and `cap deploy:web:enable` to remove it, **IF** you put something custom in your apache or nginx conf (to redirect all access to maintenance page if it exists). Run deploy:web:disable, it'll tell you what. [Here's a suggestion](http://clarkware.com/cgi/blosxom/2007/01/05) on how to supply a custom maintenance page instead -- would have to be customized at least slightly for cap 2.x,  I haven't tried it yet. 
+
+# License
+
+This guide licensed [CC-BY](http://creativecommons.org/licenses/by/3.0/). Actually, you don't even need to give me attribution, but CC curiously doesn't offer a license like that anymore? Do what you will with it, if you wanna turn it into some official cap docs on the cap wiki, go for it. 
