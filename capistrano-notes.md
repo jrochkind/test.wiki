@@ -129,3 +129,5 @@ run `cap -T` to see list of all avail tasks.
 run `cap -e task` to see some help for a specific task. 
 
 `cap deploy:rollback` can undo a deploy, and re-deploy the previous version. Run it again to go back another version. If you run out of versions, it will tell you and refuse to do it. 
+
+You can use `cap deploy:web:disable` to temporarily replace your app with a static maintenance message, and `cap deploy:web:enable` to remove it, **IF** you put something custom in your apache or nginx conf. Run deploy:web:disable, it'll tell you what. Dont' know if there's an easy way to customize the maintenance page. 
