@@ -131,7 +131,7 @@ This :db thing is confusing. Perhaps advanced cap usage actually wants to do som
 
 ## git
 
-Cap always deploys from a source control repository. (You don't want to deploy something to production that isn't even source control, do you?).  It can handle just about any scm there is, but I use git. 
+Cap always deploys from a source control repository. (You don't want to deploy something to production that isn't even in source control, do you? I didn't think so).  It can handle just about any scm there is, but I use git. 
 
     set :scm, :git
     set :repository, "giturl"
