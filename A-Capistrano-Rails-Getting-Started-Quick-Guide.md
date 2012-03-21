@@ -97,6 +97,8 @@ If you run migrations when they aren't neccesary, then simply nothing will happe
     
 That's just taking the `deploy:migrate` task that was already built in, but telling Cap to run it after `deploy:update_code`, every time. 
 
+**Warning:** one reason this might not be on by default, is there's no easy way (I think?) to automatically *undo* the migrations. You'd have to figure out what Rails migration number you want to go down to, and `rake db:migrate` down to it yourself if you want to rollback. Unless I'm wrong and it already magically does this; it's theoretically possible, it would be an interesting project for someone to write such a task. 
+
 Where do you figure out what hookpoints to hook in 'after' or 'before'? [This graphic](https://github.com/mpasternacki/capistrano-documentation-support-files/raw/master/default-execution-path/Capistrano%20Execution%20Path.jpg) helps.  But I just looked at the [source for Cap's built in `deploy/assets` task](https://github.com/capistrano/capistrano/blob/master/lib/capistrano/recipes/deploy/assets.rb), and saw it hooked in `after "deploy:update_code"`, and figured the point to precompile assets was the right point to db migrate too. 
 
 What do the cap migration tasks actually do *exactly*? They're defined, as of this writing anyway, [in the recipes/deploy.rb source file](https://github.com/capistrano/capistrano/blob/master/lib/capistrano/recipes/deploy.rb).
@@ -181,11 +183,12 @@ then
 /opt/umlaut_jh/current
 
 
-# Random cap notes
+# Other things cap can do, built-in
 
 run `cap -T` to see list of all avail tasks. 
-run `cap -e task` to see some help for a specific task. 
 
-`cap deploy:rollback` can undo a deploy, and re-deploy the previous version. Run it again to go back another version. If you run out of versions, it will tell you and refuse to do it. 
+run `cap -e taskname` to see some help/description for a specific task. 
+
+`cap deploy:rollback` can undo a deploy, and re-deploy the next-to-latest deployed release. Run it again to go back yet one more version. If you run out of versions, it will tell you and refuse to do it. Useful when you deploy and immediately realize it was a mistake. (**Note**: I don't think rollback will take care of going _down_ migrations, if the latest release had migrations. So if you auto-migrate on every deploy, beware). 
 
 You can use `cap deploy:web:disable` to temporarily replace your app with a static maintenance message, and `cap deploy:web:enable` to remove it, **IF** you put something custom in your apache or nginx conf (to redirect all access to maintenance page if it exists). Run deploy:web:disable, it'll tell you what. [Here's a suggestion](http://clarkware.com/cgi/blosxom/2007/01/05) on how to supply a custom maintenance page instead -- would have to be customized at least slightly for cap 2.x,  I haven't tried it yet. 
