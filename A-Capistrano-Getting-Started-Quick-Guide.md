@@ -12,25 +12,35 @@ So here's my attempt to turn what I just learned into a guide for others.
 
 ## guide to what
 
-**My** situation is: **Rails**, **bundler**, **asset pipeline**, **apache**, **passenger**, **single host deployment**. I'm going to lead you through that, although it may be useful to you if some things differ, and I'll try to point out other paths where appropriate. 
+**My** situation is: **Rails**, **bundler**, **asset pipeline**, **apache**, **passenger**, **single host deployment** (on a standard self-managed linux box, no heroku or what have you). I'm going to lead you through that, although it may be useful to you if some things differ, and I'll try to point out other paths where appropriate. 
 
 This is written in March 2012, using **capistrano 2.11.12**. If it's really far in the future, maybe or maybe not this is still good. 
 
 ## install capistrano
 
+For reasons I can't tell, some people don't add capistrano to their Gemfiles. So you can just:
+
     gem install capistrano
 
-For reasons I can't tell, people seem not to add capistrano to their Gemfiles. 
+But I prefer actually adding it to my Gemfile, as:
+
+    gem "capistrano", :group => :development
+
+and
+
+    bundle install
+
+Now, a command has been installed to actually put a skeleton of cap config files in your project. From your project directory:
 
     capify .
 
-Will add some default capistrano configuration files, ./Capfile and ./config/deploy.rb
+Adds a `./Capfile` and a `./config/deploy.rb`
 
-(Note, there's actually no reason you'd need to keep the Capfile and deploy.rb with the complete source of your project. It could be somewhere else entirely -- when you deploy, you'll need the Capfile and deploy.rb, but you don't actually normally need the source of your whole project, cap's gonna fetch it from the source control anyway! But most people seem to keep their cap deploy configuration in their main project source)
+(Note: there's actually no reason you'd need to keep the Capfile and deploy.rb with the complete source of your project. It could be somewhere else entirely -- when you deploy, you'll need the Capfile and deploy.rb, but you don't actually normally need the source of your whole project, cap's gonna fetch it from the source control anyway! But most people seem to keep their cap deploy configuration in their main project source)
 
 ## for rails asset precompile
 
-In ./Capfile, uncomment `load 'deploy/assets'` to get asset precompile behavior
+In ./Capfile, uncomment `load 'deploy/assets'` to get asset precompile behavior -- now Cap will precompile your assets for you on the production server every time
 
 ## for bundler
 In ./Capfile, add:
