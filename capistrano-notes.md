@@ -70,9 +70,18 @@ Since the whole point here is to make this a limited-priv account, no way it's g
 
     set :use_sudo, false
 
+And we want to make sure when we do a cap deploy, we can get in without a password (we may set this account as not even allowing login with password). 
+
+If you haven't yet, on your 'development' machine (or the machine you'll be pushing from), run:
+
+  ssh-keygen -t rsa
+
+That'll create a ~/.ssh/rsa_id and ~/.ssh/rsa_id.pub
+
+You want to take the contents of the the rsa_id.pub and add them to the end of a file on the target machine, under the account you'll be pushing to, ~/.ssh/authorized_keys
+
 # Okay, you're all configured:
 
 one time only, run
 
     cap deploy:setup
-
