@@ -128,15 +128,30 @@ This :db thing is confusing. Perhaps advanced cap usage actually wants to do som
 
 ## git
 
-change the repository to
+Cap always deploys from a source control repository. (You don't want to deploy something to production that isn't even source control, do you?).  It can handle just about any scm there is, but I use git. 
 
     set :scm, :git
-
-and
-
     set :repository, "giturl"
 
+By default, this will deploy whatever is at the head of the 'master' branch in git. Want to deploy from a specific branch, say 'production' or 'deploy'?
 
+   set :branch, "deploy"
+
+You can use a specific git tag instead of branch there too, it's still `set :branch`. 
+
+Wanna be able to set the 'branch' on the command line, to mention a specific tag? While still defaulting to 'master' or any other branch you want? **TODO: Need to actually test this** In your deploy.rb:
+
+    set :branch, fetch(:branch, "master")
+
+Then on your command line:
+
+    cap -S branch="branchname" deploy
+
+(thanks [PizzaPill on stackoverflow](http://stackoverflow.com/a/9068104/307106)
+
+### auth in git
+
+TODO, scm_user
 
 ## where to deploy to on your server?
 
