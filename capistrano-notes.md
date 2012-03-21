@@ -78,7 +78,7 @@ If you haven't yet, on your 'development' machine (or the machine you'll be push
 
 That'll create a ~/.ssh/rsa_id and ~/.ssh/rsa_id.pub
 
-You want to take the contents of the the rsa_id.pub and add them to the end of a file on the target machine, under the account you'll be pushing to, ~/.ssh/authorized_keys
+You want to take the contents of the the rsa_id.pub and add them to the end of a file on the target machine, under the account you'll be pushing to, ~/.ssh/authorized_keys2 -- note it's important to copy exactly, not introducing any new newlines etc. 
 
 # Okay, you're all configured:
 
