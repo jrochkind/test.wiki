@@ -155,6 +155,8 @@ TODO, scm_user
 
 ## where to deploy to on your server?
 
+**in progress**
+
 You need to add a `deploy_to` line to deploy.rb. Otherwise it defaults to a weird `/u/apps/application_name` you probably don't want. You can use the 'application' variable set at the top of the file in the string if you want. 
    
     set :application, "umlaut_jh"
