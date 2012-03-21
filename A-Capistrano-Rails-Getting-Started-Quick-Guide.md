@@ -12,7 +12,7 @@ But first bundler, and then especially the Rails asset pipeline, finally pushed 
 
 So I figured out how to do Capistrano. I still found the existing documentation and getting started guides not as good as they could be, for me personally at least. I think this is caused by a combination of two things: 
 
-* Cap is super flexible in terms of what you're pushing out, and how -- that most guides stay too high level and flexible, when many people just wanna know if it's gonna precompile their Rails assets or not etc; 
+* Cap is super flexible in terms of what you're pushing out, and how -- that most guides stay too high level and flexible, but these guides leaves people (or at least me) who want to deploy a Rails app, or even another Rack app, in a conventional standard way... with too many choices they don't want to make and things they have to learn. 
 * and Cap changing from 1.x to 2.x and changing to keep up with Rails, and when you google, a newbie finds it hard to tell if they're finding something up to date or not. 
 
 So here's my attempt to turn what I just learned into a guide for others. *I just figured this stuff out, if you know something better, please share in comments!*
