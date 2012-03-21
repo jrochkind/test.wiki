@@ -58,7 +58,8 @@ What's it do *exactly*? Check the [source](https://github.com/capistrano/capistr
 Why is this in ./Capfile instead of ./config/deploy.rb? Got me, anyone else know? I think it'll work if you put it in deploy.rb instead.  Why is it `load` instead of `require`? I don't know either. 
 
 ## for bundler
-In ./Capfile, add:
+
+An appropriate Cap recipe is built into bundler and already available to you in Cap. In your `./config/deploy.rb`, add:
 
    require "bundler/capistrano" 
 
