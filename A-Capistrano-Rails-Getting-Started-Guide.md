@@ -135,7 +135,7 @@ Cap always deploys from a source control repository. (You don't want to deploy s
 
 By default, this will deploy whatever is at the head of the 'master' branch in git. Want to deploy from a specific branch, say 'production' or 'deploy'?
 
-   set :branch, "deploy"
+    set :branch, "deploy"
 
 You can use a specific git tag instead of branch there too, it's still `set :branch`. 
 
