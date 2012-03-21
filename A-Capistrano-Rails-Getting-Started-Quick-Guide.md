@@ -62,7 +62,9 @@ In ./Capfile, add:
 
    require "bundler/capistrano" 
 
-And Cap will run the equivalent of a "bundle --deployment" on the production server every time you deploy. I put it in the Capfile just because that's where the "deploy/assets" for assets was, don't know why both couldn't/shouldn't be in the deploy.rb instead. 
+And Cap will run something like a "bundle --deployment" on the production server every time you deploy. I put it in the Capfile just because that's where the "deploy/assets" for assets was, don't know why both couldn't/shouldn't be in the deploy.rb instead. 
+
+What's it do exactly? Well, as you can see from the 'require', it actually lives in the bundler source, hopefully because the bundler team keeps it up to date with any changes to bundler. The [source](https://github.com/carlhuda/bundler/blob/master/lib/bundler/capistrano.rb) actually isn't too illuminating, I'm not sure where the magic comes from, but when you actually do a `cap deploy` later you can look at the output to see what bundler-related things are happening. 
 
 ## for passenger
 
