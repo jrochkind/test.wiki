@@ -83,6 +83,8 @@ cap `touch ./tmp/restart.txt` on deploy to trigger a passenger reload. Uncomment
 
 Please note that this provides a basic example of how you can define your own tasks, if you need to. You might not need to for a basic Rails setup, there's enough built-in. 
 
+Also note that if you tell Cap to install your app to say, `/opt/my_app`, the actual current deployment will end up in `/opt/my_app/current` -- so in your apache or nginx config files, where you're telling it where to find the rails/rack app, you'd want `/opt/my_app/current/public`, etc. 
+
 ## database migrations
 
 Sometimes a new release has some database migrations that need to be run on production. (Disclaimer: Some people say never to run migrations on production, but I think I'm not alone in doing so)
