@@ -78,7 +78,9 @@ If you haven't yet, on your 'development' machine (or the machine you'll be push
 
 That'll create a ~/.ssh/rsa_id and ~/.ssh/rsa_id.pub
 
-You want to take the contents of the the rsa_id.pub and add them to the end of a file on the target machine, under the account you'll be pushing to, ~/.ssh/authorized_keys2 -- note it's important to copy exactly, not introducing any new newlines etc. 
+You want to take the contents of the the rsa_id.pub and add them to the end of a file on the target machine, under the account you'll be pushing to, ~/.ssh/authorized_keys2 -- note it's important to copy exactly, not introducing any new newlines etc. You can use the built-in openssl utility to do so:
+
+ssh-copy-id -i ~/.ssh/id_rsa.pub remote_username@remote_host
 
 # Okay, you're all configured:
 
