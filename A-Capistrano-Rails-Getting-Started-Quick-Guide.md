@@ -2,6 +2,8 @@ by Jonathan Rochkind, http://bibwild.wordpress.com
 
 ## why cap?
 
+Capistrano automates pushing out a new version of your application to a deployment location. 
+
 I've been writing and deploying Rails apps for a while, but I avoided using Capistrano until recently. I've got a pretty simple one-host deployment, and even though everyone said Capistrano was great, every time I tried to get started I just got snowed under not being able to figure out exactly what I wanted to do, and figured I wasn't having that much trouble doing it "manually". 
 
 But first bundler, and then especially the Rails asset pipeline, finally pushed me over the edge. There's just a bit too many steps now to be happy doing it manually, and Capistrano does some other useful stuff too. 
