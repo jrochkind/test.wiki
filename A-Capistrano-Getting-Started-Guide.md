@@ -1,3 +1,15 @@
+I've been writing and deploying Rails apps for a while, but I avoided using Capistrano until recently. I've got a pretty simple one-host deployment, and even though everyone said Capistrano was great, every time I tried to get started I just got snowed under not being able to figure out exactly what I wanted to do, and figured I wasn't having that much trouble doing it "manually". 
+
+But first bundler, and then especially the Rails asset pipeline, finally pushed me over the edge. There's just a bit too many steps now to be happy doing it manually, and Capistrano does some other useful stuff too. 
+
+So I figured out how to do Capistrano. I still found the existing documentation and getting started guides not as good as they could be, for me personally at least. I think this is caused by a combination of two things: Cap being so flexible that most guides stay too high level and flexible, when many people just wanna know if it's gonna precompile their Rails assets or not; and Cap changing from 1.x to 2.x and changing to keep up with Rails, and when you google, a newbie finds it hard to tell if they're finding something up to date or not. 
+
+So here's my attempt to turn what I just learned into a guide for others. 
+
+**My** situation is: **Rails**, **bundler**, **asset pipeline**, **apache**, **passenger**, **single host deployment**. I'm going to lead you through that, although it may be useful to you if some things differ, and I'll try to point out other paths where appropriate. 
+
+This is written in March 2012, using **capistrano 2.11.12**. If it's really far in the future, maybe or maybe not this is still good. 
+
 ## install capistrano
 
     gem install capistrano
