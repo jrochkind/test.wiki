@@ -186,7 +186,7 @@ ssh-copy-id -i ~/.ssh/id_rsa.pub remote_username@remote_host
 
 
 
-# Okay, you're all configured:
+# Okay, you're all configured, time to deploy
 
 one time only, run
 
@@ -195,6 +195,10 @@ one time only, run
 then
 
     cap deploy
+
+Note, why have to think about if you need to `deploy:setup` or you've already done it?  Why not just make `deploy` pre-emptively run a `setup` every time? The default `deploy:setup` is cheap and idempotent (it just makes some directories), so I don't know why not or why nobody does this. I think you could: **TODO: try this**
+
+    before "deploy", "deploy:setup"
 
 # Some other useful tasks built into cap
 
