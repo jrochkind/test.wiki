@@ -42,7 +42,7 @@ If you run migrations when they aren't neccesary, then simply nothing will happe
     after 'deploy:update_code', 'deploy:migrate'
     
 
- 
+ (Where do you figure out what hookpoints to hook in 'after' or 'before'? [This graphic](https://github.com/mpasternacki/capistrano-documentation-support-files/raw/master/default-execution-path/Capistrano%20Execution%20Path.jpg) helps. 
 
 ## your server
 
