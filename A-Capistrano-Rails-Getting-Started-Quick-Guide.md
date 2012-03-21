@@ -43,15 +43,19 @@ Now, a command has been installed to actually put a skeleton of cap config files
 
 Adds a `./Capfile` and a `./config/deploy.rb`
 
-(Note: there's actually no reason you'd need to keep the Capfile and deploy.rb with the complete source of your project. It could be somewhere else entirely -- when you deploy, you'll need the Capfile and deploy.rb, but you don't actually normally need the source of your whole project, cap's gonna fetch it from the source control anyway! But most people seem to keep their cap deploy configuration in their main project source)
+(Note: there's actually often no reason you'd need to keep the Capfile and deploy.rb with the complete source of your project. It could be somewhere else entirely -- when you deploy, you'll need the Capfile and deploy.rb, but you don't actually normally need the source of your whole project, cap's gonna fetch it from the source control anyway! But most people seem to keep their cap deploy configuration in their main project source -- and 'advanced' use might involve cap tasks that work on the checked out source, to add a git tag or something)
 
 ## for rails asset precompile
+
+This is actually built into Cap, but not turned on by defualt. 
 
 In ./Capfile, uncomment `load 'deploy/assets'` to get asset precompile behavior.
 
 Now Cap will precompile your assets for you on the production server every time you deploy. 
 
-Why is this in ./Capfile instead of ./config/deploy.rb? Got me, anyone else know? I think it'll work if you put it in deploy.rb instead. 
+What's it do *exactly*? Check the [source](https://github.com/capistrano/capistrano/blob/master/lib/capistrano/recipes/deploy/assets.rb)
+
+Why is this in ./Capfile instead of ./config/deploy.rb? Got me, anyone else know? I think it'll work if you put it in deploy.rb instead.  Why is it `load` instead of `require`? I don't know either. 
 
 ## for bundler
 In ./Capfile, add:
