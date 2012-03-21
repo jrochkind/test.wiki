@@ -147,7 +147,7 @@ Then on your command line:
 
     cap -S branch="branchname" deploy
 
-(thanks [PizzaPill on stackoverflow](http://stackoverflow.com/a/9068104/307106)
+(thanks [PizzaPill on stackoverflow](http://stackoverflow.com/a/9068104/307106) )
 
 ### auth in git
 
