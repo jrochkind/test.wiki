@@ -1,6 +1,6 @@
 by Jonathan Rochkind, http://bibwild.wordpress.com
 
-## why cap?
+### why cap?
 
 Capistrano automates pushing out a new version of your application to a deployment location. 
 
@@ -8,7 +8,7 @@ I've been writing and deploying Rails apps for a while, but I avoided using Capi
 
 But first bundler, and then especially the Rails asset pipeline, finally pushed me over the edge. There's just a bit too many steps now to be happy doing it manually, and Capistrano does some other useful stuff too. 
 
-## why another getting started guide?
+### why another getting started guide?
 
 So I figured out how to do Capistrano. I still found the existing documentation and getting started guides not as good as they could be, for me personally at least. I think this is caused by a combination of two things: 
 
@@ -17,7 +17,7 @@ So I figured out how to do Capistrano. I still found the existing documentation 
 
 So here's my attempt to turn what I just learned into a guide for others. *I just figured this stuff out, if you know something better, please share in comments!*
 
-## guide to what
+### guide to what
 
 **My** situation is: **Rails**, **bundler**, **asset pipeline**, **apache**, **passenger**, **single host deployment** (on a standard self-managed linux box, no heroku or what have you), **git**. I'm going to lead you through that, although it may be useful to you if some things differ, and I'll try to point out other paths where appropriate. I'll also try to explain what's going on and tell you where to go for more info, not just give you boilerplate copy-and-paste, where it makes sense. 
 
