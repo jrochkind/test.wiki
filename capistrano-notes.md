@@ -130,4 +130,4 @@ run `cap -e task` to see some help for a specific task.
 
 `cap deploy:rollback` can undo a deploy, and re-deploy the previous version. Run it again to go back another version. If you run out of versions, it will tell you and refuse to do it. 
 
-You can use `cap deploy:web:disable` to temporarily replace your app with a static maintenance message, and `cap deploy:web:enable` to remove it, **IF** you put something custom in your apache or nginx conf. Run deploy:web:disable, it'll tell you what. [Here's a suggestion I haven't tried on how to use a custom maintenance page](http://clarkware.com/cgi/blosxom/2007/01/05). 
+You can use `cap deploy:web:disable` to temporarily replace your app with a static maintenance message, and `cap deploy:web:enable` to remove it, **IF** you put something custom in your apache or nginx conf (to redirect all access to maintenance page if it exists). Run deploy:web:disable, it'll tell you what. [Here's a suggestion I haven't tried on how to use a custom maintenance page](http://clarkware.com/cgi/blosxom/2007/01/05). 
