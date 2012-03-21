@@ -178,12 +178,7 @@ then
 
     cap deploy
 
-## note for passenger
-
-/opt/umlaut_jh/current
-
-
-# Other things cap can do, built-in
+# Some other useful tasks built into cap
 
 run `cap -T` to see list of all avail tasks. 
 
