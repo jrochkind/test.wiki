@@ -87,3 +87,11 @@ ssh-copy-id -i ~/.ssh/id_rsa.pub remote_username@remote_host
 one time only, run
 
     cap deploy:setup
+
+then
+
+    cap deploy
+
+## note for passenger
+
+/opt/umlaut_jh/current
