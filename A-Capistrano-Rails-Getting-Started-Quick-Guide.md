@@ -88,7 +88,7 @@ If you run migrations when they aren't neccesary, then simply nothing will happe
     
 That's just taking the `deploy:migrate` task that was already built in, but telling Cap to run it after `deploy:update_code`, every time. 
 
-Where do you figure out what hookpoints to hook in 'after' or 'before'? [This graphic](https://github.com/mpasternacki/capistrano-documentation-support-files/raw/master/default-execution-path/Capistrano%20Execution%20Path.jpg) helps.  But I just looked at the [source for Cap's built in `deploy/assets` task](https://github.com/capistrano/capistrano/blob/master/lib/capistrano/recipes/deploy/assets.rb), and saw it hooked in `after "deploy:update"`, and figured the point to precompile assets was the right point to db migrate too. 
+Where do you figure out what hookpoints to hook in 'after' or 'before'? [This graphic](https://github.com/mpasternacki/capistrano-documentation-support-files/raw/master/default-execution-path/Capistrano%20Execution%20Path.jpg) helps.  But I just looked at the [source for Cap's built in `deploy/assets` task](https://github.com/capistrano/capistrano/blob/master/lib/capistrano/recipes/deploy/assets.rb), and saw it hooked in `after "deploy:update_code"`, and figured the point to precompile assets was the right point to db migrate too. 
 
 ## cleanup old releases
 
