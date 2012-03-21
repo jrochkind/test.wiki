@@ -8,7 +8,7 @@ But first bundler, and then especially the Rails asset pipeline, finally pushed 
 
 So I figured out how to do Capistrano. I still found the existing documentation and getting started guides not as good as they could be, for me personally at least. I think this is caused by a combination of two things: Cap being so flexible that most guides stay too high level and flexible, when many people just wanna know if it's gonna precompile their Rails assets or not; and Cap changing from 1.x to 2.x and changing to keep up with Rails, and when you google, a newbie finds it hard to tell if they're finding something up to date or not. 
 
-So here's my attempt to turn what I just learned into a guide for others. 
+So here's my attempt to turn what I just learned into a guide for others. *I just figured this stuff out, if you know something better, please share in comments!*
 
 ## guide to what
 
@@ -40,12 +40,18 @@ Adds a `./Capfile` and a `./config/deploy.rb`
 
 ## for rails asset precompile
 
-In ./Capfile, uncomment `load 'deploy/assets'` to get asset precompile behavior -- now Cap will precompile your assets for you on the production server every time
+In ./Capfile, uncomment `load 'deploy/assets'` to get asset precompile behavior.
+
+Now Cap will precompile your assets for you on the production server every time you deploy. 
+
+Why is this in ./Capfile instead of ./config/deploy.rb? Got me, anyone else know? I think it'll work if you put it in deploy.rb instead. 
 
 ## for bundler
 In ./Capfile, add:
 
    require "bundler/capistrano" 
+
+And Cap will run the equivalent of a "bundle --deployment" on the production server every time you deploy. I put it in the Capfile just because that's where the "deploy/assets" for assets was, don't know why both couldn't/shouldn't be in the deploy.rb instead. 
 
 ## for passenger
 
