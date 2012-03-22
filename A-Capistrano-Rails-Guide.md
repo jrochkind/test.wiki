@@ -259,7 +259,7 @@ We also want to have cap's bundler install use binstubs, that are set to use rbe
 
     set :bundle_flags, "--deployment --quiet --binstubs --shebang ruby-local-exec"
 
-There's probably some way to adopt this for [some other kind of production rbenv install too](https://github.com/sstephenson/rbenv/wiki/Using-rbenv-in-Production).  rbenv in production doens't work _completely_ braindead smoothly yet. 
+You could adapt this technique for [some other kind of production rbenv install too](https://github.com/sstephenson/rbenv/wiki/Using-rbenv-in-Production).  rbenv in production doens't work _completely_ braindead smoothly yet. 
 
 cap will end up executing under whatever the rbenv 'default' ruby is on the deploy machine(s). You want to tell it to use a specific ruby (and make the binstubs for that ruby too), no problem, just add the appropriate ENV variable for rbenv:
 
