@@ -148,7 +148,7 @@ Wanna be able to set the 'branch' on the command line, to mention a specific tag
 
 Then on your command line:
 
-    cap -S branch="branchname" deploy
+    cap -S branch=branchname deploy
 
 (thanks [PizzaPill on stackoverflow](http://stackoverflow.com/a/9068104/307106) )
 
