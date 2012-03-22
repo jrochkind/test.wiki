@@ -268,7 +268,9 @@ cap will end up executing under whatever the rbenv 'default' ruby is on the depl
        #...
     }
 
+I much prefer that to the level of indirection of pushing a project-specific `.rbenv` file with your project, this seems more transparent and simpler. 
 
+(thanks to [here](http://henriksjokvist.net/archive/2012/2/deploying-with-rbenv-and-capistrano/) and [here](http://shapeshed.com/using-rbenv-to-manage-rubies/) )
 
 # License
 
