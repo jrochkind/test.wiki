@@ -156,7 +156,12 @@ Then on your command line:
 
 TODO, scm_user
 
-## where to deploy to on your server?
+## path on target server?
+
+by default, capistrano will put your release on your app server at `/apps/u/$app_name`. You can specify it yourself, and you can interpolate the "application" setting:
+
+  set :application "i_widget_3000"
+  set :deploy_to "/opt/#{application}"
 
 **in progress**
 
