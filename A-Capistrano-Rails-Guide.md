@@ -166,29 +166,41 @@ by default, capistrano will put your release on your app server at `/u/apps/$app
     set :deploy_to "/opt/#{application}"
 
 ## Remote user/permissions
-**in progress**
 
+Okay, there's no getting around a bit of decision making here, and thinking about how you want to set up permissions and such on your deploy servers. 
 
-You can also tell cap what user to login as on the remote server. The files will end up owned by this user, and if
-deploying with passenger that means by default they'll end up running as that user. It seems like making a user with the same name as your app is a common thing to do?
+First, understand how Capistrano works: It will execute commands remotely on your deploy server(s) using ssh. To do this, it has to authenticate to your remote server(s) as a certain account. Then it'll, by default anyway, end up creating the release checkout as owned by that account. And under default passenger setup, that means the app will execute as owned by that account. 
 
-    set :user, "umlaut_jh"
+By default if you do nothing, cap will try to ssh into your remote servers using the same account name you are logged into on the server you're running the `cap deploy` command. It'll prompt you for a password unless you have password-less ssh login setup. If your account names match, this may work fine -- but I don't want the file ownership of the release to be under my own developer account, and I don't want the rails app to be run by passenger under that account. It's just poor organizational practice, and even in my small shop several developers (or my hypothetical eventual replacement) might do a deploy, and I don't want the ownership depending on who happened to do the deploy. 
 
-Since the whole point here is to make this a limited-priv account, no way it's got sudo permissions, tell cap not to try sudo'ing from this account:
+It's unclear to me what standard best practices here are. But here's what I figured out for myself:
 
-    set :use_sudo, false
+* On the remote app server(s), I create an account with the same name as my app, say `i_widget_3000`
+* If my app `deploy_to` is `/opt/i_widget_3000`, I create that directory 'out of band', not through cap, and `chown` it to `i_widget_3000` account. 
+* the `i_widget_3000` account doesn't need `sudo` rights or any other special permissions, and can be further limited by whatever sysadminy magic you like to be very limited privs. All it needs to do is be able to read, write, and execute in `/opt/i_widget_3000` -- just what you want in an account that web software is going to be running as.  (This is why we created that directory 'out of band` cap's going to log in as `i_widget_3000`, and won't have permissions to create directories itself under `/opt`.)
+* I set up ssh password-less login from my developer account on whatever machines I'll be running `cap deploy` to the i_widget_3000 account on the target deploy server(s). 
+* Other developers that need to do deploys, they just need to set up password-less login too, they can run the `cap deploy` as is, the release ownership will always be `i_widget_3000`. 
 
-And we want to make sure when we do a cap deploy, we can get in without a password (we may set this account as not even allowing login with password). 
+    set :user, "i_widget_3000" # you could even do `set :user, application` here
+    # cap assumes you want to do things with sudo on remote servers, we don't and in fact
+    # intentionally can't, no problem:
+    set :use_sudo, false 
 
-If you haven't yet, on your 'development' machine (or the machine you'll be pushing from), run:
+There are certainly other ways to set things up. You could set up a `capistrano` account that cap will use to login, but then tell cap to `chown` the files to the actual account that passenger will run the app as. Then `capistrano` acct needs to have privileges to do the `chown` somehow, but the actual app account can still be limited priv. You could have cap actually log in as the individual developer account (default), but then `chown`. You could even have some fancy thing where cap reads what account to login as from the current ENV, so different developers log in as their own account, but the account names don't have to match on different machines. 
 
-  ssh-keygen -t rsa
+But this way seemed the simplest way to do what I needed. 
+
+### passwordless ssh login
+
+There are other guides on the net to this, but basically on the machine you'll be running `cap deploy` on, you want to generate your key pair if you haven't already:
+
+    ssh-keygen -t rsa
 
 That'll create a ~/.ssh/rsa_id and ~/.ssh/rsa_id.pub
 
-You want to take the contents of the the rsa_id.pub and add them to the end of a file on the target machine, under the account you'll be pushing to, ~/.ssh/authorized_keys2 -- note it's important to copy exactly, not introducing any new newlines etc. You can use the built-in openssl utility to do so:
+You want to take the contents of the the rsa_id.pub and add them to the end of a file on the target machine, under the account you'll be pushing to, ~/.ssh/authorized_keys -- note it's important to copy exactly, not introducing any new newlines etc. You can use the built-in openssl utility to do so, if password login is currently enabled for the target account and you know the password. 
 
-ssh-copy-id -i ~/.ssh/id_rsa.pub remote_username@remote_host
+    ssh-copy-id -i ~/.ssh/id_rsa.pub remote_username@remote_host
 
 
 
