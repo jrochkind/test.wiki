@@ -160,8 +160,8 @@ TODO, scm_user
 
 by default, capistrano will put your release on your app server at `/u/apps/$app_name` (I'm not actually sure where this convention is from). You can specify it yourself, and you can interpolate the "application" setting:
 
-   set :application "i_widget_3000"
-   set :deploy_to "/opt/#{application}"
+    set :application "i_widget_3000"
+    set :deploy_to "/opt/#{application}"
 
 ## Remote user/permissions
 **in progress**
