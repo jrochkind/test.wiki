@@ -198,7 +198,7 @@ Then, for the first and subsequent times you want to push a new deploy release:
 
     cap deploy
 
-Note, why have to think about if you need to `deploy:setup` or you've already done it?  Why not just make `deploy` pre-emptively run a `setup` every time? The default `deploy:setup` is cheap and idempotent (it just makes some directories), so I don't know why not or why nobody does this. I think you could: **TODO: try this**
+Note, why have to think about if you need to `deploy:setup` or you've already done it?  Why not just make `deploy` pre-emptively run a `setup` every time? The default `deploy:setup` is cheap and idempotent (it just makes some directories), so I don't know why not or why nobody does this. I think you could: 
 
     before "deploy", "deploy:setup"
 
