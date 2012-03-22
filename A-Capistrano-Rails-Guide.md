@@ -244,6 +244,32 @@ Note, why have to think about if you need to `deploy:setup` or you've already do
 
 You can use `cap deploy:web:disable` to temporarily replace your app with a static maintenance message, and `cap deploy:web:enable` to remove it, **IF** you put something custom in your apache or nginx conf (to redirect all access to maintenance page if it exists). Run deploy:web:disable, it'll tell you what. [Here's a suggestion](http://clarkware.com/cgi/blosxom/2007/01/05) on how to supply a custom maintenance page instead -- would have to be customized at least slightly for cap 2.x,  I haven't tried it yet. 
 
+# Bonus Feature: rbenv
+
+I use rbenv on my deploy server(s), via a somewhat experimental [rbenv system-wide install](https://github.com/sstephenson/rbenv/wiki/shared-install-of-rbenv)
+
+We want to make sure cap can find the 'right ruby' using rbenv when it logs into the remote deploy servers. No problem!
+
+    set :default_environment, {
+      'RBENV_ROOT' => '/usr/local/rbenv',
+      'PATH' => "/usr/local/rbenv/shims:/usr/local/rbenv/bin:$PATH"
+    }
+
+We also want to have cap's bundler install use binstubs, that are set to use rbenv too, no problem!
+
+    set :bundle_flags, "--deployment --quiet --binstubs --shebang ruby-local-exec"
+
+There's probably some way to adopt this for [some other kind of production rbenv install too](https://github.com/sstephenson/rbenv/wiki/Using-rbenv-in-Production).  rbenv in production doens't work _completely_ braindead smoothly yet. 
+
+cap will end up executing under whatever the rbenv 'default' ruby is on the deploy machine(s). You want to tell it to use a specific ruby (and make the binstubs for that ruby too), no problem, just add the appropriate ENV variable for rbenv:
+
+    set :default_environment, {
+      'RBENV_VERSION' => '1.9.3-p0',
+       #...
+    }
+
+
+
 # License
 
 This guide licensed [CC-BY](http://creativecommons.org/licenses/by/3.0/). Actually, you don't even need to give me attribution, but CC curiously doesn't offer a license like that anymore? Do what you will with it, if you wanna turn it into some official cap docs on the cap wiki, go for it. 
