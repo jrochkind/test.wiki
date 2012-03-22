@@ -181,6 +181,7 @@ It's unclear to me what standard best practices here are. But here's what I figu
 * I set up ssh password-less login from my developer account on whatever machines I'll be running `cap deploy` to the i_widget_3000 account on the target deploy server(s). 
 * Other developers that need to do deploys, they just need to set up password-less login too, they can run the `cap deploy` as is, the release ownership will always be `i_widget_3000`. 
 
+
     set :user, "i_widget_3000" # you could even do `set :user, application` here
     # cap assumes you want to do things with sudo on remote servers, we don't and in fact
     # intentionally can't, no problem:
