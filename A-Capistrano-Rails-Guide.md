@@ -156,7 +156,20 @@ Then on your command line:
 
 ### auth in git
 
-TODO, scm_user
+This git checkout will be happening on your target deploy servers, so will by default be done as whatever
+user cap is using to login to remote servers, which is a whole different ball of wax (see 'Remote user/permissions' below)
+
+It'll ask you for a password if `git` does, or do passwordless git checkout if you have it set up, etc.  that's fine if the accounts match. 
+
+Or you can tell cap what account to use for the git checkout:
+
+    set :scm_user, "whatever"
+
+Or if you're me and have a totally brain dead local git server that requires you to hard-code the auth into the git url anyway, then you already did that:
+
+    set :repository, "http://USER:PASS@git.somewhere.tld"
+
+You can probably do something crazy to get USER:PASS from ENV too, out of scope for this guide because I haven't figured it out yet. 
 
 ## path on target server?
 
