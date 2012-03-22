@@ -182,10 +182,12 @@ It's unclear to me what standard best practices here are. But here's what I figu
 * Other developers that need to do deploys, they just need to set up password-less login too, they can run the `cap deploy` as is, the release ownership will always be `i_widget_3000`. 
 
 
-    set :user, "i_widget_3000" # you could even do `set :user, application` here
-    # cap assumes you want to do things with sudo on remote servers, we don't and in fact
-    # intentionally can't, no problem:
-    set :use_sudo, false 
+```
+set :user, "i_widget_3000" # you could even do `set :user, application` here
+# cap assumes you want to do things with sudo on remote servers, we don't and in fact
+# intentionally can't, no problem:
+set :use_sudo, false 
+```
 
 There are certainly other ways to set things up. You could set up a `capistrano` account that cap will use to login, but then tell cap to `chown` the files to the actual account that passenger will run the app as. Then `capistrano` acct needs to have privileges to do the `chown` somehow, but the actual app account can still be limited priv. You could have cap actually log in as the individual developer account (default), but then `chown`. You could even have some fancy thing where cap reads what account to login as from the current ENV, so different developers log in as their own account, but the account names don't have to match on different machines. 
 
