@@ -166,10 +166,6 @@ by default, capistrano will put your release on your app server at `/u/apps/$app
 ## Remote user/permissions
 **in progress**
 
-You need to add a `deploy_to` line to deploy.rb. Otherwise it defaults to a weird `/u/apps/application_name` you probably don't want. You can use the 'application' variable set at the top of the file in the string if you want. 
-   
-    set :application, "umlaut_jh"
-    set :deploy_to "/opt/#{application"
 
 You can also tell cap what user to login as on the remote server. The files will end up owned by this user, and if
 deploying with passenger that means by default they'll end up running as that user. It seems like making a user with the same name as your app is a common thing to do?
