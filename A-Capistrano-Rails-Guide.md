@@ -214,7 +214,7 @@ There are other guides on the net to this, but basically on the machine you'll b
 
 That'll create a ~/.ssh/rsa_id and ~/.ssh/rsa_id.pub
 
-You want to take the contents of the the rsa_id.pub and add them to the end of a file on the target machine, under the account you'll be pushing to, ~/.ssh/authorized_keys -- note it's important to copy exactly, not introducing any new newlines etc. You can use the built-in openssl utility to do so, if password login is currently enabled for the target account and you know the password. 
+You want to take the contents of the the rsa_id.pub and add them to the end of a file on the target machine, under the account you'll be pushing to, `~/.ssh/authorized_keys` -- note it's important to copy exactly, not introducing any new newlines etc. You can use the built-in openssl utility to do so, if password login is currently enabled for the target account and you know the password. 
 
     ssh-copy-id -i ~/.ssh/id_rsa.pub remote_username@remote_host
 
