@@ -142,7 +142,7 @@ By default, this will deploy whatever is at the head of the 'master' branch in g
 
 You can use a specific git tag instead of branch there too, it's still `set :branch`. 
 
-Wanna be able to set the 'branch' on the command line, to mention a specific tag? While still defaulting to 'master' or any other branch you want? **TODO: Need to actually test this** In your deploy.rb:
+Wanna be able to set the 'branch' on the command line, to mention a specific tag? While still defaulting to 'master' or any other branch you want? In your deploy.rb:
 
     set :branch, fetch(:branch, "master")
 
