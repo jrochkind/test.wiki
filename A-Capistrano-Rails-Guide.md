@@ -158,11 +158,12 @@ TODO, scm_user
 
 ## path on target server?
 
-by default, capistrano will put your release on your app server at `/apps/u/$app_name`. You can specify it yourself, and you can interpolate the "application" setting:
+by default, capistrano will put your release on your app server at `/u/apps/$app_name` (I'm not actually sure where this convention is from). You can specify it yourself, and you can interpolate the "application" setting:
 
-  set :application "i_widget_3000"
-  set :deploy_to "/opt/#{application}"
+   set :application "i_widget_3000"
+   set :deploy_to "/opt/#{application}"
 
+## Remote user/permissions
 **in progress**
 
 You need to add a `deploy_to` line to deploy.rb. Otherwise it defaults to a weird `/u/apps/application_name` you probably don't want. You can use the 'application' variable set at the top of the file in the string if you want. 
