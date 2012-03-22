@@ -100,7 +100,7 @@ If you run migrations when they aren't neccesary, then simply nothing will happe
     
 That's just taking the `deploy:migrate` task that was already built in, but telling Cap to run it after `deploy:update_code`, every time. 
 
-**Warning:** one reason this might not be on by default, is there's no easy way (I think?) to automatically *undo* the migrations. You'd have to figure out what Rails migration number you want to go down to, and `rake db:migrate` down to it yourself if you want to rollback. Unless I'm wrong and it already magically does this; it's theoretically possible, it would be an interesting project for someone to write such a task. 
+**Warning:** there's no automated way (I think?) to automatically *undo* the migrations. You'd have to figure out what Rails migration number you want to go down to, and `rake db:migrate` down to it yourself if you want to rollback. Unless I'm wrong and it already magically does this; it's theoretically possible, it would be an interesting project for someone to write such a task. 
 
 Where do you figure out what hookpoints to hook in 'after' or 'before'? [This graphic](https://github.com/mpasternacki/capistrano-documentation-support-files/raw/master/default-execution-path/Capistrano%20Execution%20Path.jpg) helps.  But I just looked at the [source for Cap's built in `deploy/assets` task](https://github.com/capistrano/capistrano/blob/master/lib/capistrano/recipes/deploy/assets.rb), and saw it hooked in `after "deploy:update_code"`, and figured the point to precompile assets was the right point to db migrate too. 
 
