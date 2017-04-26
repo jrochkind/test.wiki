@@ -19,4 +19,18 @@ So you might run that on every fileset to do a bulk audit, like `FileSet.find_ea
    * This probably isn't the failure callback we'd want (not clear who would want this, honestly, the original depositor does not seem the right person to get a notification for a fixity failure, which is an infrastructure problem), but the architecture makes it easy to register your own `after_audit_failure`. Perhaps to send an email, or register an error with an error service like Bugsnag or Honeybadger. 
    * The callback is using [CurationConcerns::Callback::Registry](https://github.com/projecthydra/curation_concerns/blob/1d5246ebb8bccae0a385280eda10a7dbdc1d517d/lib/curation_concerns/callbacks/registry.rb) which only supports one callback per event, so `set`ing another one will replace the one by default set by Sufia. Which is fine. 
 
+*I did intentionally corrupt a file* on my dev copy, and then verify it was caught and these things happened. 
 
+While all the ChecksumAuditLog objects are created, there is no built-in UI for viewing them at all. They're just there as a sort of record that can be manually accessed by a developer or whatever.
+
+## So what's going on
+
+Some notes on implementation, what classes are involved and what they are doing, including how fixity is actually being checked. 
+
+The CurationConcerns::FileSetAuditService actually [calls out](https://github.com/projecthydra/curation_concerns/blob/1d5246ebb8bccae0a385280eda10a7dbdc1d517d/app/services/curation_concerns/file_set_audit_service.rb#L91) to [CurationConcerns::AuditJob](https://github.com/projecthydra/curation_concerns/blob/1d5246ebb8bccae0a385280eda10a7dbdc1d517d/app/jobs/audit_job.rb) to do the bulk of it's work. 
+   * It insists on calling AuditJob as `perform_later`, there is no way to configure it to run synchronously. 
+      * When I ran an audit of every file on staging (with a hand-edit to do them synchronously so I could time it more easily and clearly), it took about 3.8 hours to check 8077 FileSets on staging. 
+      * This means a bulk audit, using Resque bg jobs to do it -- could clog up the resque job queue for up to 3.8 hours, making other jobs (like derivatives creation) take a long time to complete, perhaps at the end of the queue 3.8 hours later. Perhaps less if we have more than 1 worker in our resque job pool, but clogging up the job queue for a bulk fixity audit seems problematic. 
+      * It's unclear to me the logic of what things are separated between FileSetAuditService and AuditJob, I would architect this somewhat differently with a single service object that can easily be run synchronously or as a bg job. 
+
+The CurationConcerns::AuditJob actually calls out to 
